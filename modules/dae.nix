@@ -133,7 +133,7 @@ in
           
           dl {
               # min_moving_avg 会自动测速并锁定延迟最低、速度最快的节点
-              policy: min_moving_avg
+              policy: random
               # 核心：排除掉拥堵的“直連”家宽节点！放行中转、香港、新加坡、美国等大带宽节点
               filter: subtag(my_sub) && !name(regex: '剩余|到期|客服')
           }
