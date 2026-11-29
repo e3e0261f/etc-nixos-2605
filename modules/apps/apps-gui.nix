@@ -51,6 +51,7 @@
     wtype
     lutris
     # bottles
+    shotcut
   ];
 
   # Hyprland 桌面會話與入口
