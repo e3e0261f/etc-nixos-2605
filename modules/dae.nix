@@ -187,6 +187,7 @@ in
           domain(suffix: steamstatic.com) -> for1
           domain(keyword: "steamstatic.com") -> for1
           domain(keyword: "gettr.com") -> dl
+          domain(keyword: "pornhub") -> dl
           domain(keyword: "github") -> for1
     
           # 【修正】Steam 國內下載/語音直連
