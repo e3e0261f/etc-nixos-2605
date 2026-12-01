@@ -52,6 +52,7 @@
     lutris
     # bottles
     shotcut
+    rustdesk
   ];
 
   # Hyprland 桌面會話與入口
