@@ -99,7 +99,8 @@ in
       dns {
         upstream {
           ali: 'udp://223.5.5.5:53'
-          oc: 'tcp+udp://95.216.99.249:53'
+          # oc: 'tcp+udp://95.216.99.249:53'
+          oc: 'tcp+udp://103.1.184.110'
         }
         routing {
           request {
