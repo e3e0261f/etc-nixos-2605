@@ -6,6 +6,12 @@
 
 {
 
+  # 允许 Steam 和游戏读取 PS4/PS5/Xbox 等蓝牙及有线手柄
+  hardware.steam-hardware.enable = true;
+
+  # 确保加载虚拟输入设备模块（Steam 输入模拟 Xbox 键位必需）
+  boot.kernelModules = [ "uinput" ];
+
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
