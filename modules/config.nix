@@ -182,7 +182,7 @@
   users.users."rhys" = {
     isNormalUser = true;
     description = "Rhys";
-    extraGroups = [ "networkmanager" "wheel" "storage" "video" "render" "audio" "adbusers" "input" "podman" "bluetooth" "libvirtd" "kvm" "ydotool" "uinput"];
+    extraGroups = [ "networkmanager" "wheel" "storage" "video" "render" "audio" "adbusers" "input" "podman" "bluetooth" "libvirtd" "kvm" "ydotool" "uinput" "hid_sony"];
     shell = pkgs.fish;
   };
   programs.fish.enable = true;
@@ -256,17 +256,24 @@
     enable32Bit = true;
   };
 
-  # 啟用藍牙並開啟實驗性功能（提升電量顯示與連線穩定度）
+    # 啟用藍牙並開啟實驗性功能（提升電量顯示與連線穩定度，並放行第三方手柄 HID 通道）
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
     settings = {
       General = {
-        Enable = "Source,Sink,Media,Socket";
         Experimental = true;
+        ControllerMode = "dual";
+        JustWorksRepairing = "always";
+      };
+      Input = {
+        # 关键：允许非原厂手柄在无严格加密粘合下建立 HID 输入连接
+        ClassicBondedOnly = false;
+        UserspaceHID = true;
       };
     };
   };
+
   security.rtkit.enable = true;
 
     # 1. 為 librime 加上 Lua 支援，否則白霜詞庫的 Lua 腳本會全部報錯
@@ -297,6 +304,8 @@
   };
   
 
+  # 禁用校验极其严格的新版驱动，逼迫系统使用宽容度更高的旧版 hid-sony 驱动
+  boot.blacklistedKernelModules = [ "hid_playstation" ];
     # 开启 uinput 支持，允许创建虚拟手柄
   hardware.uinput.enable = true;
   # 启用 input-remapper 服务（自带图形界面，方便映射左摇杆和开关快捷键）
