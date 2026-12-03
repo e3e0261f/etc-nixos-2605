@@ -161,7 +161,7 @@ in
           domain(keyword: hinet.net) -> direct
           
           # pname(flatpak) -> for1
-          pname(Albion-Online, albion-online) -> direct(must)
+          pname(Albion-Online, albion-online) -> dl
           domain(suffix: albiononline.com) -> direct(must)
           domain(keyword: "albion.zone") -> direct
           # pname(cloudflared) -> direct(must)
