@@ -108,14 +108,14 @@ in
             qtype(aaaa) -> reject
 
             # 1. 国内域名走阿里 DNS（国内网站全速直连，不再绕去芬兰）
-            !qname(geosite:cn) -> oc
-            # qname(geosite:cn) -> ali
+            # !qname(geosite:cn) -> oc
+            qname(geosite:cn) -> ali
 
             # 2. 专门让 Albion 游戏与下载域名也走阿里 DNS（拿亚洲高速 CDN，下载不卡顿）
             qname(suffix: albiononline.com, keyword: albion) -> ali
 
             # 3. 其余所有海外域名（包括 YouTube、Google、Discord 等）继续用你喜欢的开源 OpenNIC！
-            fallback: ali
+            fallback: oc
           }
           response {
             # 既然国内和 Albion 走 ali，国外全走无污染的 oc，这里直接全部放行即可，响应更快
