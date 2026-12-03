@@ -249,14 +249,7 @@
     # 2. 开启并配置 Steam（这会自动处理绝大多数 FHS 兼容性问题）
   programs.steam.enable = true;
 
-
-  # 4. 确保开启了 32 位图形驱动支持（Steam 正常运行必备）
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
-
-    # 啟用藍牙並開啟實驗性功能（提升電量顯示與連線穩定度，並放行第三方手柄 HID 通道）
+  # 蓝牙
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -266,8 +259,9 @@
         ControllerMode = "dual";
         JustWorksRepairing = "always";
       };
-      Input = {
-        # 关键：允许非原厂手柄在无严格加密粘合下建立 HID 输入连接
+    };
+    input = {
+      General = {
         ClassicBondedOnly = false;
         UserspaceHID = true;
       };
